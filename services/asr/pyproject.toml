@@ -1,0 +1,24 @@
+[project]
+name = "meeting-review-asr-service"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "av>=14,<20",
+    "fastapi>=0.115,<1",
+    "moss-transcribe-diarize[mlx-runtime]",
+    "numpy>=1.26,<3",
+    "pydantic>=2.7,<3",
+    # The upstream MLX package imports Torch during startup.
+    "torch>=2.8",
+    "uvicorn>=0.30,<1",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.27,<1"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.uv.sources]
+moss-transcribe-diarize = { git = "https://github.com/vanch007/mlx-MOSS-Transcribe-Diarize.git", rev = "d2546316f76e93947e8d99a17fb88652f8ad6ab2" }

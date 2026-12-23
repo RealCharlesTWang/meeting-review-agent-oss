@@ -1,0 +1,35 @@
+name: meeting-review-local
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: meeting_review
+      POSTGRES_USER: meeting_review
+      POSTGRES_PASSWORD: meeting_review_dev
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "meeting_review", "-d", "meeting_review"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: ${MEETING_REVIEW_MINIO_IMAGE:-meeting-review-minio:2025-09-07}
+    build: ./minio
+    pull_policy: never
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: meeting-review-dev
+      MINIO_ROOT_PASSWORD: meeting-review-dev-secret
+    ports:
+      - "127.0.0.1:19000:9000"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  postgres_data:
+  minio_data:

@@ -1,0 +1,16 @@
+[project]
+name = "meeting-review-moss-poc"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "moss-transcribe-diarize[mlx-runtime]",
+    # The fork imports its Torch model and shared audio helpers on startup.
+    "torch>=2.8",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.uv.sources]
+moss-transcribe-diarize = { git = "https://github.com/vanch007/mlx-MOSS-Transcribe-Diarize.git", rev = "d2546316f76e93947e8d99a17fb88652f8ad6ab2" }
